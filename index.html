@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIKARAM — Elegance in Every Thread</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Jost:wght@200;300;400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- MOBILE NAV OVERLAY -->
+  <div class="mobile-nav" id="mobileNav">
+    <button class="mobile-close" onclick="closeMobileNav()">✕</button>
+    <a href="#hero" onclick="closeMobileNav()">Home</a>
+    <a href="#collection" onclick="closeMobileNav()">Collection</a>
+    <a href="#about" onclick="closeMobileNav()">Our Story</a>
+    <a href="#reviews" onclick="closeMobileNav()">Reviews</a>
+    <a href="#contact" onclick="closeMobileNav()">Contact</a>
+  </div>
+
+  <!-- STICKY HEADER -->
+  <header id="header">
+    <a class="header-logo" href="#hero">
+      <img src="images/store.png" class="logo-mark" alt="Sikaram Logo">
+      <div class="brand-text">
+        Sikaram
+        <small>Est. 2000 · Chennai</small>
+      </div>
+    </a>
+
+    <nav id="mainNav">
+      <a href="#collection">Collection</a>
+      <a href="#about">Our Story</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <a href="#contact" class="nav-cta">Visit Us</a>
+    <button class="hamburger" onclick="toggleMobileNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+
+  <!-- ═══════════════════════════════════
+       SECTION 1 — HERO
+  ═══════════════════════════════════ -->
+  <section id="hero">
+    <canvas id="hero-canvas"></canvas>
+
+    <div class="hero-inner">
+
+
+      <!-- Desktop Hero Layout (Hidden on Mobile) -->
+      <div class="hero-desktop-wrap">
+        <h1 class="hero-brand-title">
+          <img src="images/store logo.png" alt="Sikaram Logo"
+            style="height: 1.8em; vertical-align: middle; margin-right: -0.45em; display: inline-block;">
+          Sikaram
+        </h1>
+        <p class="hero-brand-sub">Est. 2000 — Elegance in Every Thread</p>
+        <div class="hero-divider"></div>
+        <div class="hero-actions">
+          <a href="#collection" class="btn-primary">Explore Collection</a>
+          <a href="#about" class="btn-outline">Our Story</a>
+        </div>
+      </div>
+
+      <!-- Mobile Hero Layout (Hidden on Desktop) -->
+      <div class="hero-mobile-wrap">
+        <div class="hm-logo">
+          <img src="images/store logo.png" alt="Sikaram Logo">
+        </div>
+        <div class="hm-brand">SIKARAM Store</div>
+        <div class="hm-tagline">EST 2000 • ELEGANCE IN EVERY THREAD</div>
+        <h1 class="hm-heading">SIKARAM</h1>
+        <p class="hm-subtitle">Premium Clothing for Every Occasion</p>
+        <div class="hm-actions">
+          <a href="#collection" class="btn-primary">Shop Now</a>
+        </div>
+      </div>
+
+
+      <div class="hero-categories-simple">
+        <ul>
+          <li class="has-dropdown">
+            <a href="javascript:void(0)" onclick="toggleCatMenu(event, 'men-submenu')">Men</a>
+            <div id="men-submenu" class="cat-submenu mega-2">
+              <a href="gallery.html?cat=MENS&coll=SHIRTS">Shirts</a>
+              <a href="gallery.html?cat=MENS&coll=PANTS">Pants</a>
+              <a href="gallery.html?cat=MENS&coll=T-SHIRTS">T-Shirts</a>
+              <a href="gallery.html?cat=MENS&coll=TRACK PANTS">Track Pants</a>
+              <a href="gallery.html?cat=MENS&coll=SHORTS">Shorts</a>
+              <a href="gallery.html?cat=MENS&coll=DHOTI SETS">Dhoti Sets</a>
+              <a href="gallery.html?cat=MENS&coll=DHOTIS">Dhotis</a>
+              <a href="gallery.html?cat=MENS&coll=SOCKS">Socks</a>
+              <a href="gallery.html?cat=MENS&coll=INNERWEARS">Innerwears</a>
+            </div>
+          </li>
+          <li class="has-dropdown">
+            <a href="javascript:void(0)" onclick="toggleCatMenu(event, 'women-submenu')">Women</a>
+            <div id="women-submenu" class="cat-submenu mega-2">
+              <a href="gallery.html?cat=WOMENS&coll=KURTIS">Kurtis</a>
+              <a href="gallery.html?cat=WOMENS&coll=SALWAR READYMADE_">Salwar Readymade</a>
+              <a href="gallery.html?cat=WOMENS&coll=SALWAR MATERIAL_">Salwar Material</a>
+              <a href="gallery.html?cat=WOMENS&coll=LEHANGAS">Lehangas</a>
+              <a href="gallery.html?cat=WOMENS&coll=DUPPATTAS">Duppattas</a>
+              <a href="gallery.html?cat=WOMENS&coll=WESTERN WEARS">Western Wears</a>
+              <a href="gallery.html?cat=WOMENS&coll=TOPS & T-SHIRTS">Tops &amp; T-Shirts</a>
+              <a href="gallery.html?cat=WOMENS&coll=SKIRTS">Skirts</a>
+              <a href="gallery.html?cat=WOMENS&coll=LEGGINGS_">Leggings</a>
+              <a href="gallery.html?cat=WOMENS&coll=NIGHT SUITS_">Night Suits</a>
+              <a href="gallery.html?cat=WOMENS&coll=MATERNITY DRESSES">Maternity Dresses</a>
+              <a href="gallery.html?cat=WOMENS&coll=FEEDING TOPS">Feeding Tops</a>
+            </div>
+          </li>
+          <li class="has-dropdown">
+            <a href="javascript:void(0)" onclick="toggleCatMenu(event, 'kids-submenu')">Kids</a>
+            <div id="kids-submenu" class="cat-submenu mega-kids">
+              <div class="mega-col">
+                <span class="mega-title">Boys</span>
+                <a href="gallery.html?cat=KIDS BOYS&coll=SHIRTS">Shirts</a>
+                <a href="gallery.html?cat=KIDS BOYS&coll=PANTS">Pants</a>
+                <a href="gallery.html?cat=KIDS BOYS&coll=COAT SUIT">Coat Suit</a>
+                <a href="gallery.html?cat=KIDS BOYS&coll=SHERWANI">Sherwani</a>
+                <a href="gallery.html?cat=KIDS BOYS&coll=DHOTI SET">Dhoti Set</a>
+                <a href="gallery.html?cat=KIDS BOYS&coll=T-SHIRTS">T-Shirts</a>
+                <a href="gallery.html?cat=KIDS BOYS&coll=TRACK PANTS_">Track Pants</a>
+                <a href="gallery.html?cat=KIDS BOYS&coll=SHORTS">Shorts</a>
+                <a href="gallery.html?cat=KIDS BOYS&coll=INNERS">Inners</a>
+              </div>
+              <div class="mega-col">
+                <span class="mega-title">Girls</span>
+                <a href="gallery.html?cat=KIDS GIRLS&coll=LEHENGAS">Lehengas</a>
+                <a href="gallery.html?cat=KIDS GIRLS&coll=ETHNIC GOWNS">Ethnic Gowns</a>
+                <a href="gallery.html?cat=KIDS GIRLS&coll=FROCKS">Frocks</a>
+                <a href="gallery.html?cat=KIDS GIRLS&coll=TOPS">Tops</a>
+                <a href="gallery.html?cat=KIDS GIRLS&coll=PAVADAI SETS">Pavadai Sets</a>
+                <a href="gallery.html?cat=KIDS GIRLS&coll=T-SHIRTS">T-Shirts</a>
+                <a href="gallery.html?cat=KIDS GIRLS&coll=JEANS_">Jeans</a>
+                <a href="gallery.html?cat=KIDS GIRLS&coll=SKIRTS">Skirts</a>
+                <a href="gallery.html?cat=KIDS GIRLS&coll=NIGHT WEARS">Night Wears</a>
+              </div>
+            </div>
+          </li>
+          <li class="has-dropdown">
+            <a href="javascript:void(0)" onclick="toggleCatMenu(event, 'sarees-submenu')">Sarees</a>
+            <div id="sarees-submenu" class="cat-submenu mega-3">
+              <a href="gallery.html?cat=SAREES&coll=SILK SAREES">Silk Sarees</a>
+              <a href="gallery.html?cat=SAREES&coll=COTTON SAREES">Cotton Sarees</a>
+              <a href="gallery.html?cat=SAREES&coll=FANCY SAREE">Fancy Sarees</a>
+              <a href="gallery.html?cat=SAREES&coll=EMBROIDERED SAREES">Embroidered Sarees</a>
+              <a href="gallery.html?cat=SAREES&coll=LINEN SAREES">Linen Sarees</a>
+              <a href="gallery.html?cat=SAREES&coll=GEORGETTE SAREES">Georgette Sarees</a>
+              <a href="gallery.html?cat=SAREES&coll=CHIFFON SAREES">Chiffon Sarees</a>
+              <a href="gallery.html?cat=SAREES&coll=BANARASI SAREES_">Banarasi Sarees</a>
+              <a href="gallery.html?cat=SAREES&coll=KANCHIPURAM SAREES">Kanchipuram Sarees</a>
+              <a href="gallery.html?cat=SAREES&coll=SOFT SILK SAREES">Soft Silk Sarees</a>
+              <a href="gallery.html?cat=SAREES&coll=HANDLOOM SAREES">Handloom Sarees</a>
+              <a href="gallery.html?cat=SAREES&coll=KERALA SAREES">Kerala Sarees</a>
+              <a href="gallery.html?cat=SAREES&coll=FLORAL PRINT SAREES">Floral Print Sarees</a>
+              <a href="gallery.html?cat=SAREES&coll=ZARI WORK SAREES">Zari Work Sarees</a>
+              <a href="gallery.html?cat=SAREES&coll=DIGITAL PRINT SAREES">Digital Print Sarees</a>
+            </div>
+          </li>
+          <li class="has-dropdown">
+            <a href="javascript:void(0)" onclick="toggleCatMenu(event, 'just-born-submenu')">Just Born</a>
+            <div id="just-born-submenu" class="cat-submenu">
+              <a href="gallery.html?cat=JUST BORN&coll=NEW BORN DRESSES">New Born Dresses</a>
+              <a href="gallery.html?cat=JUST BORN&coll=BABY SETS">Baby Sets</a>
+              <a href="gallery.html?cat=JUST BORN&coll=ROMPERS">Rompers</a>
+              <a href="gallery.html?cat=JUST BORN&coll=JUMPSUITS">Jump Suits</a>
+              <a href="gallery.html?cat=JUST BORN&coll=SWEATERS">Sweaters</a>
+            </div>
+          </li>
+          <li class="has-dropdown">
+            <a href="javascript:void(0)" onclick="toggleCatMenu(event, 'nighty-submenu')">Nighty</a>
+            <div id="nighty-submenu" class="cat-submenu mega-2">
+              <a href="gallery.html?cat=NIGHTYS&coll=FROCK NIGHTIES">Frock Nighties</a>
+              <a href="gallery.html?cat=NIGHTYS&coll=COTTON NIGHTIES">Cotton Nighties</a>
+              <a href="gallery.html?cat=NIGHTYS&coll=FANCY NIGHTIES">Fancy Nighties</a>
+              <a href="gallery.html?cat=NIGHTYS&coll=PRINTED NIGHTIES_">Printed Nighties</a>
+              <a href="gallery.html?cat=NIGHTYS&coll=FEEDING NIGHTIES">Feeding Nighties</a>
+              <a href="gallery.html?cat=NIGHTYS&coll=MAXI NIGHTIES_">Maxi Nighties</a>
+              <a href="gallery.html?cat=NIGHTYS&coll=ZIP NIGHTIES">Zip Nighties</a>
+              <a href="gallery.html?cat=NIGHTYS&coll=BUTTON NIGHTIES">Button Nighties</a>
+              <a href="gallery.html?cat=NIGHTYS&coll=KAFTAN NIGHTIES">Kaftan Nighties</a>
+              <a href="gallery.html?cat=NIGHTYS&coll=COLLAR NIGHTIES">Collar Nighties</a>
+              <a href="gallery.html?cat=NIGHTYS&coll=V NECK NIGHTIES">V Neck Nighties</a>
+            </div>
+          </li>
+          <li class="has-dropdown">
+            <a href="javascript:void(0)" onclick="toggleCatMenu(event, 'cosmetics-submenu')">Cosmetics</a>
+            <div id="cosmetics-submenu" class="cat-submenu mega-2">
+              <a href="gallery.html?cat=COSMETICS&coll=PERFUMES">Perfumes</a>
+              <a href="gallery.html?cat=COSMETICS&coll=LIPSTICK">Lipstick</a>
+              <a href="gallery.html?cat=COSMETICS&coll=NAIL POLISH">Nail Polish</a>
+              <a href="gallery.html?cat=COSMETICS&coll=EYE SHADOW PALETTE">Eye Shadow Palette</a>
+              <a href="gallery.html?cat=COSMETICS&coll=MASCARA">Mascara</a>
+              <a href="gallery.html?cat=COSMETICS&coll=EYE LINER">Eye Liner</a>
+              <a href="#">Kajal</a>
+              <a href="gallery.html?cat=COSMETICS&coll=LIP LINER">Lip Liner</a>
+              <a href="gallery.html?cat=COSMETICS&coll=FOUNDATION">Foundation</a>
+              <a href="gallery.html?cat=COSMETICS&coll=COMPACT">Compact</a>
+              <a href="gallery.html?cat=COSMETICS&coll=FIXER">Fixer</a>
+            </div>
+          </li>
+          <li class="has-dropdown">
+            <a href="javascript:void(0)" onclick="toggleCatMenu(event, 'accessories-submenu')">Accessories</a>
+            <div id="accessories-submenu" class="cat-submenu">
+              <a href="gallery.html?cat=ACCESSORIES&coll=WATCHES">Watch</a>
+              <a href="gallery.html?cat=ACCESSORIES&coll=SUNGLASSES">Sunglass</a>
+              <a href="gallery.html?cat=ACCESSORIES&coll=BELT">Belt</a>
+              <a href="gallery.html?cat=ACCESSORIES&coll=WALLET">Wallet</a>
+              <a href="gallery.html?cat=ACCESSORIES&coll=CAP">Cap</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="hero-scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+
+    <!-- Floating stats -->
+    <div class="hero-stats">
+      <div class="hstat"><span class="hstat-num">26+</span><span class="hstat-lbl">Years</span></div>
+      <div class="hstat-div"></div>
+      <div class="hstat"><span class="hstat-num">50K+</span><span class="hstat-lbl">Families</span></div>
+      <div class="hstat-div"></div>
+      <div class="hstat"><span class="hstat-num">4.7★</span><span class="hstat-lbl">Rating</span></div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════
+       SECTION 2 — COLLECTION
+  ═══════════════════════════════════ -->
+  <section id="collection">
+
+
+    <div class="cb-grid">
+      <a href="gallery.html?cat=MENS" class="cb-banner reveal">
+        <img src="images/mens.png" alt="Men's Wear" loading="lazy">
+        <div class="cb-overlay">
+          <span class="cb-num">01</span>
+          <div class="cb-label">
+            <span class="cb-tag">Men's Wear</span>
+            <h3 class="cb-title">Sharp.<br>Modern.</h3>
+            <span class="cb-cta">Shop Now →</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="gallery.html?cat=WOMENS" class="cb-banner reveal reveal-d1">
+        <img src="images/womens.png" alt="Women's Wear" loading="lazy">
+        <div class="cb-overlay">
+          <span class="cb-num">02</span>
+          <div class="cb-label">
+            <span class="cb-tag">Women's Wear</span>
+            <h3 class="cb-title">Graceful.<br>Timeless.</h3>
+            <span class="cb-cta">Shop Now →</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="gallery.html?cat=KIDS" class="cb-banner reveal reveal-d2">
+        <img src="images/kidss.png" alt="Kids' Wear" loading="lazy">
+        <div class="cb-overlay">
+          <span class="cb-num">03</span>
+          <div class="cb-label">
+            <span class="cb-tag">Kids' Wear</span>
+            <h3 class="cb-title">Playful.<br>Comfortable.</h3>
+            <span class="cb-cta">Shop Now →</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="gallery.html?cat=COSMETICS" class="cb-banner reveal reveal-d3">
+        <img src="images/cosmetic.png" alt="Cosmetics" loading="lazy">
+        <div class="cb-overlay">
+          <span class="cb-num">04</span>
+          <div class="cb-label">
+            <span class="cb-tag">Cosmetics</span>
+            <h3 class="cb-title">Luxurious.<br>Radiant.</h3>
+            <span class="cb-cta">Shop Now →</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="gallery.html?cat=ACCESSORIES" class="cb-banner reveal reveal-d4">
+        <img src="images/accessories.png" alt="Accessories" loading="lazy">
+        <div class="cb-overlay">
+          <span class="cb-num">05</span>
+          <div class="cb-label">
+            <span class="cb-tag">Accessories</span>
+            <h3 class="cb-title">Elegant.<br>Refined.</h3>
+            <span class="cb-cta">Shop Now →</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+
+
+  </section>
+
+
+  <!-- ═══════════════════════════════════
+       SECTION 2.5 — SPECIALIZED UNIFORMS
+  ═══════════════════════════════════ -->
+  <section id="uniforms">
+    <div class="section-head reveal">
+      <span class="sec-eyebrow">Institutions</span>
+      <h2 class="sec-title">Specialized <em>Uniform</em> Solutions</h2>
+      <p class="sec-sub">Providing high-quality, durable, and comfortable uniforms tailored for schools and healthcare professionals.</p>
+    </div>
+
+    <div class="uniform-categories reveal">
+      <!-- School Uniforms -->
+      <div class="uniform-card">
+        <div class="uniform-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/>
+          </svg>
+        </div>
+        <h3 class="uniform-card-title">School Uniforms</h3>
+        <p class="uniform-card-desc">We specialize in designing and supplying premium-quality uniforms for schools, including:</p>
+        <ul class="uniform-list">
+          <li>Kindergartens</li>
+          <li>Primary Schools</li>
+          <li>Middle Schools</li>
+          <li>High Schools</li>
+          <li>Sports & House Wear</li>
+          <li>Blazers & Ties</li>
+        </ul>
+        <p class="uniform-card-note">Our uniforms are made with comfortable, durable fabrics that ensure students look smart and feel confident throughout the day.</p>
+      </div>
+
+      <!-- Hospital Uniforms -->
+      <div class="uniform-card">
+        <div class="uniform-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+          </svg>
+        </div>
+        <h3 class="uniform-card-title">Hospital Uniforms</h3>
+        <p class="uniform-card-desc">We also manufacture and supply professional uniforms for healthcare organizations, including:</p>
+        <ul class="uniform-list">
+          <li>Hospitals</li>
+          <li>Clinics</li>
+          <li>Medical Centers</li>
+          <li>Laboratories</li>
+          <li>Nursing Staff</li>
+          <li>Doctors</li>
+          <li>Reception Staff</li>
+          <li>Healthcare Professionals</li>
+        </ul>
+        <p class="uniform-card-note">Our hospital uniforms are designed with comfort, hygiene, durability, and a professional appearance in mind.</p>
+      </div>
+    </div>
+
+    <!-- Why Choose Us -->
+    <div class="why-choose-us reveal">
+      <div class="why-head">
+        <h3 class="why-title">Why Choose Us?</h3>
+      </div>
+      <div class="why-grid">
+        <!-- Feature 1: Premium Fabric -->
+        <div class="why-card">
+          <div class="why-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v20M17 5H7M17 19H7M19 9H5M19 15H5"/>
+              <rect x="7" y="5" width="10" height="14" rx="2"/>
+            </svg>
+          </div>
+          <h4>Premium Fabric</h4>
+          <p>High-quality materials that are soft, durable, and comfortable.</p>
+        </div>
+        <!-- Feature 2: Custom Stitching -->
+        <div class="why-card">
+          <div class="why-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="6" cy="6" r="3" />
+              <circle cx="6" cy="18" r="3" />
+              <line x1="9.8" y1="8.2" x2="20" y2="17" />
+              <line x1="9.8" y1="15.8" x2="20" y2="7" />
+            </svg>
+          </div>
+          <h4>Custom Stitching</h4>
+          <p>Tailor-made uniforms according to your institution's requirements.</p>
+        </div>
+        <!-- Feature 3: Bulk Orders -->
+        <div class="why-card">
+          <div class="why-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <h4>Bulk Orders</h4>
+          <p>Efficient production and timely delivery for large institutional orders.</p>
+        </div>
+        <!-- Feature 4: Affordable Pricing -->
+        <div class="why-card">
+          <div class="why-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/>
+              <line x1="7" y1="7" x2="7.01" y2="7" stroke-width="2"/>
+            </svg>
+          </div>
+          <h4>Affordable Pricing</h4>
+          <p>Competitive pricing without compromising on quality.</p>
+        </div>
+        <!-- Feature 5: Wide Size Range -->
+        <div class="why-card">
+          <div class="why-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4M9 12h6M12 9v6"/>
+            </svg>
+          </div>
+          <h4>Wide Size Range</h4>
+          <p>Available for children, teenagers, and adults.</p>
+        </div>
+        <!-- Feature 6: Quality Assurance -->
+        <div class="why-card">
+          <div class="why-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="M9 11l2 2 4-4"/>
+            </svg>
+          </div>
+          <h4>Quality Assurance</h4>
+          <p>Every uniform undergoes strict quality checks before delivery.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="uniform-cta reveal">
+      <div class="uniform-cta-content">
+        <h3>Looking for Custom Uniforms?</h3>
+        <p>Whether you're a school, hospital, clinic, or healthcare organization, we're ready to deliver high-quality uniforms tailored to your needs with exceptional craftsmanship and timely service.</p>
+        <a href="#contact" class="btn-primary">Contact Us for Bulk Orders</a>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ═══════════════════════════════════
+       SECTION 3 — ABOUT / OUR STORY
+  ═══════════════════════════════════ -->
+  <section id="about">
+
+    <canvas id="about-canvas"></canvas>
+
+    <div class="about-inner">
+      <div class="about-left reveal">
+        <span class="sec-eyebrow" style="color: #666;">Our Story</span>
+        <h2 class="sec-title" style="color: darkgrey;">A <em style="color: #555;">Journey</em><br>of Style</h2>
+        <p class="about-lead">From a humble beginning in Tiruvottiyur to a beloved family destination for over 50,000
+          Chennai families — ours is a story woven from passion, persistence, and the pursuit of elegance over 26 years.
+        </p>
+        <blockquote class="about-quote">
+          "Our success is woven by the community we serve — it is the trust and support of our customers that truly
+          grows our business."
+        </blockquote>
+      </div>
+
+      <div class="about-right">
+        <!-- Timeline -->
+        <div class="timeline">
+          <div class="tl-item reveal">
+            <div class="tl-year">2000</div>
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <h4>Lakshmi Cut Pieces and Sarees</h4>
+              <p>Started as Lakshmi Cut Pieces and Sarees, offering a fine selection of quality fabrics and elegant
+                sarees to our local community.</p>
+            </div>
+          </div>
+          <div class="tl-item reveal reveal-d1">
+            <div class="tl-year">2008</div>
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <h4>A Major Expansion</h4>
+              <p>Expanded to include readymade garments for men, women, and kids, alongside school and hospital uniforms
+                and fabrics. We also achieved a new milestone by manufacturing our own latest designs.</p>
+            </div>
+          </div>
+          <div class="tl-item reveal reveal-d2">
+            <div class="tl-year">2018</div>
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <h4>Sikaram Boutique</h4>
+              <p>Embracing a new era of style and elegance, our beloved store's name was officially changed to Sikaram
+                Boutique.</p>
+            </div>
+          </div>
+          <div class="tl-item reveal reveal-d3">
+            <div class="tl-year">2023</div>
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <h4>Sikaram Shopping Centre</h4>
+              <p>A grand launch of the Sikaram Shopping Centre, becoming a sprawling, comprehensive shopping destination
+                for all.</p>
+            </div>
+          </div>
+          <div class="tl-item reveal">
+            <div class="tl-year">Today</div>
+            <div class="tl-dot active"></div>
+            <div class="tl-content">
+              <h4>50,000+ Families</h4>
+              <p>Successfully serving over 50,000 families. The spirit remains unchanged: quality clothing and a trusted
+                shopping experience for everyone.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Values Row -->
+    <div class="values-row">
+      <div class="val reveal">
+        <span class="val-icon">◈</span>
+        <h4>Quality</h4>
+        <p>Every garment selected for fabric integrity, finish, and longevity.</p>
+      </div>
+      <div class="val reveal reveal-d1">
+        <span class="val-icon">◇</span>
+        <h4>Trust</h4>
+        <p>Honest pricing, genuine advice, relationships that outlast any purchase.</p>
+      </div>
+      <div class="val reveal reveal-d2">
+        <span class="val-icon">○</span>
+        <h4>Elegance</h4>
+        <p>Style that transcends trends — pieces that feel timeless year after year.</p>
+      </div>
+      <div class="val reveal reveal-d3">
+        <span class="val-icon">△</span>
+        <h4>Community</h4>
+        <p>Rooted in Chennai, celebrating local culture and supporting local artisans.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════
+       SECTION 4 — REVIEWS
+  ═══════════════════════════════════ -->
+  <section id="reviews">
+    <div class="section-head reveal">
+      <span class="sec-eyebrow">Customer Love</span>
+      <h2 class="sec-title">What Our <em>Customers Say</em></h2>
+      <p class="sec-sub">"The greatest compliment is a returning customer."</p>
+    </div>
+
+    <!-- Auto-scroll carousel -->
+    <div class="carousel-wrap">
+      <div class="carousel-track" id="reviewTrack"></div>
+    </div>
+
+    <!-- Stats bar -->
+    <div class="stats-bar">
+      <div class="stat reveal">
+        <span class="stat-n">50,000+</span>
+        <span class="stat-l">Families Served</span>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat reveal reveal-d1">
+        <span class="stat-n">26</span>
+        <span class="stat-l">Years of Service</span>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat reveal reveal-d2">
+        <span class="stat-n">4.7★</span>
+        <span class="stat-l">Average Rating</span>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat reveal reveal-d3">
+        <span class="stat-n">98%</span>
+        <span class="stat-l">Recommend Us</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════
+       SECTION 5 — CONTACT
+  ═══════════════════════════════════ -->
+  <section id="contact">
+    <div class="contact-top">
+      <div class="contact-left reveal">
+        <span class="sec-eyebrow">Find Us</span>
+        <h2 class="sec-title">Come,<br><em>Visit Us</em></h2>
+        <p class="contact-desc">We'd love to welcome you in person. Our team helps you find the perfect piece for every occasion — no appointment needed.</p>
+      </div>
+
+      <!-- Contact Details Card -->
+      <div class="contact-right reveal reveal-d1">
+        <div class="contact-items">
+          <div class="ci">
+            <div class="ci-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#8c3a3a" stroke-width="1.5">
+                <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 8.58a16 16 0 006.5 6.5l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" />
+              </svg>
+            </div>
+            <div>
+              <span class="ci-label">Phone</span>
+              <a href="tel:+919876543210" class="ci-val">+91 044-47857462</a>
+              <a href="tel:+914422334455" class="ci-val">+91 95 5111 1159</a>
+            </div>
+          </div>
+          <div class="ci">
+            <div class="ci-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#8c3a3a" stroke-width="1.5">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+            </div>
+            <div>
+              <span class="ci-label">Email</span>
+              <a href="mailto:sikaramshoppingcentre@gmail.com" class="ci-val">sikaramshoppingcentre@gmail.com</a>
+            </div>
+          </div>
+          <div class="ci">
+            <div class="ci-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#8c3a3a" stroke-width="1.5">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </div>
+            <div>
+              <span class="ci-label">Address</span>
+              <p class="ci-val">No 192, Near By Karur Vysya Bank (Metro Pillar No.141, Thiruvottiyur High Road, Tiruvottiyur,<br>Chennai, Tamil Nadu 600 019</p>
+              <a href="https://www.google.com/maps/place/SIKARAM+SHOPPING+CENTRE/@13.1636796,80.3015342,15.67z/data=!4m6!3m5!1s0x3a526fba2ac1a69b:0xc7209d0aab8cae7!8m2!3d13.1586287!4d80.3018962!16s%2Fg%2F11mvg2l06_?entry=ttu&g_ep=EgoyMDI2MDQyMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="map-btn">Open in Maps →</a>
+            </div>
+          </div>
+          <div class="ci">
+            <div class="ci-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#8c3a3a" stroke-width="1.5">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </div>
+            <div>
+              <span class="ci-label">Store Hours</span>
+              <p class="ci-val">Monday – Sunday: 9:00 AM – 10:00 PM</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ═══════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════ -->
+  <footer id="footer">
+    <div class="footer-top">
+      <div class="ft-brand">
+        <p class="ft-name">Sikaram</p>
+        <p class="ft-tag">"Elegance in Every Thread"</p>
+      </div>
+
+      <nav class="ft-nav">
+        <a href="#hero">Home</a>
+        <a href="#collection">Collection</a>
+        <a href="#about">About Us</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="ft-social">
+        <!-- Instagram -->
+        <a href="#" title="Instagram" class="soc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" />
+            <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+          </svg>
+        </a>
+        <!-- Facebook -->
+        <a href="#" title="Facebook" class="soc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" />
+          </svg>
+        </a>
+
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2024 Sikaram. All rights reserved.</p>
+      <p>No. 192, Thiruvottiyur High Road, Tiruvottiyur, Chennai 600 019 · sikaramshoppingcentre@gmail.com</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

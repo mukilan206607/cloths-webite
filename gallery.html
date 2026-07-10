@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery — SIKARAM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Jost:wght@200;300;400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Additional custom styling for gallery grid to match the store page */
+    .gallery-container {
+      max-width: 1200px;
+      margin: 140px auto 80px;
+      padding: 0 40px;
+      min-height: 50vh;
+    }
+    
+    .gallery-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    
+    .gallery-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 4vw, 56px);
+      font-weight: 400;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+    
+    .gallery-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--text-s);
+      font-size: 16px;
+      text-transform: capitalize;
+    }
+    
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    
+    .product-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--bg3);
+      box-shadow: var(--sh-sm);
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 18px 52px rgba(28, 43, 58, 0.08);
+    }
+    
+    .product-img-wrap {
+      position: relative;
+      height: 420px;
+      overflow: hidden;
+      background: var(--bg2);
+    }
+    
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.05);
+    }
+    
+    .product-body {
+      padding: 24px;
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+    
+    .product-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: var(--navy);
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+    
+    .product-tag {
+      font-size: 11px;
+      color: var(--gold);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    
+    /* Collection card specific layout for Category view */
+    .collection-card {
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      height: 380px;
+      box-shadow: var(--sh-sm);
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 40px;
+      text-decoration: none;
+    }
+    
+    .collection-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 18px 52px rgba(28, 43, 58, 0.08);
+    }
+    
+    .collection-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+      filter: brightness(0.7);
+      transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    
+    .collection-card:hover .collection-bg {
+      transform: scale(1.05);
+      filter: brightness(0.6);
+    }
+    
+    .collection-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 40%, rgba(0, 0, 0, 0.7) 100%);
+      z-index: 2;
+    }
+    
+    .collection-info {
+      position: relative;
+      z-index: 3;
+      color: var(--white);
+    }
+    
+    .collection-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      margin-bottom: 8px;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+    }
+    
+    .collection-info span {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.8;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    
+    .back-btn-container {
+      margin-bottom: 24px;
+    }
+    
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--navy);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    
+    .back-link:hover {
+      color: var(--red);
+    }
+    
+    .no-results {
+      padding: 80px 40px;
+      text-align: center;
+      color: var(--text-s);
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 20px;
+    }
+    
+    /* Sub-categories grid in category landing pages */
+    .kids-split-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      color: var(--navy);
+      margin: 40px 0 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      font-weight: 400;
+    }
+    
+    /* Responsive overrides */
+    @media (max-width: 900px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+      .gallery-container {
+        margin-top: 110px;
+        padding: 0 20px;
+      }
+      .product-img-wrap {
+        height: 340px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+      .product-img-wrap {
+        height: 380px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- MOBILE NAV OVERLAY -->
+  <div class="mobile-nav" id="mobileNav">
+    <button class="mobile-close" onclick="closeMobileNav()">✕</button>
+    <a href="index.html#hero" onclick="closeMobileNav()">Home</a>
+    <a href="index.html#collection" onclick="closeMobileNav()">Collection</a>
+    <a href="index.html#about" onclick="closeMobileNav()">Our Story</a>
+    <a href="index.html#reviews" onclick="closeMobileNav()">Reviews</a>
+    <a href="index.html#contact" onclick="closeMobileNav()">Contact</a>
+  </div>
+
+  <!-- STICKY HEADER -->
+  <header id="header">
+    <a class="header-logo" href="index.html#hero">
+      <img src="images/store.png" class="logo-mark" alt="Sikaram Logo">
+      <div class="brand-text">
+        Sikaram
+        <small>Est. 2000 · Chennai</small>
+      </div>
+    </a>
+
+    <nav id="mainNav">
+      <a href="index.html#collection">Collection</a>
+      <a href="index.html#about">Our Story</a>
+      <a href="index.html#reviews">Reviews</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+
+    <a href="index.html#contact" class="nav-cta">Visit Us</a>
+    <button class="hamburger" onclick="toggleMobileNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- GALLERY MAIN CONTAINER -->
+  <div class="gallery-container">
+    <div class="back-btn-container">
+      <a href="javascript:history.back()" id="backLink" class="back-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        Back
+      </a>
+    </div>
+
+    <div class="gallery-header">
+      <h1 class="gallery-title" id="galleryTitle">Our Collection</h1>
+      <p class="gallery-subtitle" id="gallerySubtitle">Elegance in Every Thread</p>
+    </div>
+
+    <!-- RENDER TARGET FOR DYNAMIC CONTENT -->
+    <div id="galleryContent">
+      <div class="gallery-grid" id="grid"></div>
+    </div>
+    
+    <div id="none" class="no-results" style="display:none">No items found in this section.</div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <div class="footer-top">
+      <div class="ft-brand">
+        <p class="ft-name">Sikaram</p>
+        <p class="ft-tag">"Elegance in Every Thread"</p>
+      </div>
+
+      <nav class="ft-nav">
+        <a href="index.html#hero">Home</a>
+        <a href="index.html#collection">Collection</a>
+        <a href="index.html#about">About Us</a>
+        <a href="index.html#reviews">Reviews</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+
+      <div class="ft-social">
+        <a href="#" title="Instagram" class="soc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" />
+            <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+          </svg>
+        </a>
+        <a href="#" title="Facebook" class="soc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" />
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2024 Sikaram. All rights reserved.</p>
+      <p>No. 192, Thiruvottiyur High Road, Tiruvottiyur, Chennai 600 019 · sikaramshoppingcentre@gmail.com</p>
+    </div>
+  </footer>
+
+  <script src="images_registry.js"></script>
+  <script src="gallery.js"></script>
+</body>
+
+</html>
